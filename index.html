@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سینمای مشترک | تماشای همزمان فیلم با پارتنر</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Splash / first-entry screen -->
+  <div id="splash">
+    <div class="splash-heart">❤️</div>
+    <div class="splash-text">فاطمه جانم، عاشقانه دوستت دارم</div>
+    <div class="splash-sub">به سینمای مشترک خوش اومدی...</div>
+  </div>
+
+  <header class="site-header">
+    <div class="logo"><span>سینمای</span><span class="dot">مشترک</span></div>
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm" id="joinRoomBtnHeader">ورود به اتاق</button>
+      <button class="btn btn-primary btn-sm" id="createRoomBtnHeader">ساخت اتاق تماشا</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>فیلم رو با <span>پارتنرت</span> همزمان تماشا کن</h1>
+    <p>
+      یک فیلم انتخاب کن، یک اتاق تماشا بساز و لینک دعوت رو برای دوستت بفرست.
+      وقتی یکی‌تون Play، Pause یا جابه‌جا می‌کنه، برای اون یکی هم دقیقاً همون لحظه هماهنگ می‌شه؛
+      انگار کنار هم روی یه مبل نشستید.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="createRoomBtn">🎬 ساخت اتاق تماشا</button>
+      <button class="btn btn-outline" id="joinRoomBtn">🔑 ورود به اتاق</button>
+    </div>
+  </section>
+
+  <div class="search-section">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="نام فیلم، بازیگر یا کلمه کلیدی رو جستجو کن..." />
+      <button class="btn btn-primary btn-sm" id="searchBtn">جستجو</button>
+    </div>
+  </div>
+
+  <section class="section" id="searchResultsSection" style="display:none;">
+    <div class="section-title"><span class="bar"></span> نتایج جستجو</div>
+    <div class="movie-grid" id="searchResults"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="bar"></span> فیلم‌های محبوب</div>
+    <div class="movie-grid" id="popularGrid">
+      <div class="empty-state">در حال بارگذاری...</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="bar"></span> اخیراً انتخاب‌شده روی این دستگاه</div>
+    <div class="movie-grid" id="recentGrid">
+      <div class="empty-state">هنوز فیلمی انتخاب نکردی.</div>
+    </div>
+  </section>
+
+  <footer>
+    سینمای مشترک — یک تجربه‌ی Watch Party. جستجوی فیلم از طریق TMDB انجام می‌شود؛
+    این سایت هیچ فیلم دارای کپی‌رایتی را میزبانی یا استریم نمی‌کند.
+  </footer>
+
+  <!-- Create room modal -->
+  <div class="modal-overlay hidden" id="createModal">
+    <div class="modal">
+      <button class="modal-close" data-close="createModal">✕</button>
+      <h3>ساخت اتاق تماشا</h3>
+      <div class="field">
+        <label>اسم تو</label>
+        <input type="text" id="createName" placeholder="مثلاً: سارا" maxlength="30" />
+      </div>
+      <div class="field">
+        <label>لینک ویدیوی مجاز برای پخش (اختیاری)</label>
+        <input type="text" id="videoUrlInput" placeholder="لینک YouTube یا فایل mp4 که اجازه‌ی پخشش رو داری" />
+        <div class="hint">
+          فیلم انتخابی از جستجو فقط برای نمایش اطلاعات و پوستر است.
+          برای پخش واقعی، لینک یک منبع قانونی (تریلر یوتیوب، یا ویدیوی خودت) وارد کن.
+        </div>
+      </div>
+      <div class="error-text" id="createError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" data-close="createModal">انصراف</button>
+        <button class="btn btn-primary btn-sm" id="confirmCreateRoom">ساخت اتاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join room modal -->
+  <div class="modal-overlay hidden" id="joinModal">
+    <div class="modal">
+      <button class="modal-close" data-close="joinModal">✕</button>
+      <h3>ورود به اتاق</h3>
+      <div class="field">
+        <label>اسم تو</label>
+        <input type="text" id="joinName" placeholder="مثلاً: علی" maxlength="30" />
+      </div>
+      <div class="field">
+        <label>کد اتاق</label>
+        <input type="text" id="joinCode" placeholder="مثلاً: AB12CD" maxlength="6" style="text-transform:uppercase" />
+      </div>
+      <div class="error-text" id="joinError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" data-close="joinModal">انصراف</button>
+        <button class="btn btn-primary btn-sm" id="confirmJoinRoom">ورود</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

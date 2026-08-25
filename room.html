@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>اتاق تماشا | سینمای مشترک</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><span>سینمای</span><span class="dot">مشترک</span></a>
+    <div class="header-actions">
+      <span id="roomCodeLabel" class="btn btn-ghost btn-sm">کد اتاق: ...</span>
+      <button class="btn btn-outline btn-sm" id="leaveBtn">خروج از اتاق</button>
+    </div>
+  </header>
+
+  <div class="room-layout">
+    <div class="player-wrap">
+      <div class="player-topbar">
+        <img class="player-poster" id="moviePoster" src="" alt="" style="display:none" />
+        <div class="player-title">
+          <div id="movieTitle">فیلمی انتخاب نشده</div>
+          <small id="movieYear"></small>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-outline btn-sm" id="copyLinkBtn">📋 کپی لینک دعوت</button>
+      </div>
+
+      <div class="video-area" id="videoArea">
+        <video id="videoPlayer" controls playsinline style="display:none"></video>
+        <div id="ytPlayer" style="display:none"></div>
+        <div class="no-media" id="noMediaMsg">
+          <div style="font-size:32px;">🎬</div>
+          <div>هنوز منبع ویدیویی برای این اتاق تنظیم نشده.</div>
+          <button class="btn btn-primary btn-sm" id="setSourceBtn">تنظیم لینک ویدیو</button>
+        </div>
+      </div>
+
+      <div class="player-controls" id="customControls" style="display:none">
+        <button class="icon-btn" id="playPauseBtn">▶️</button>
+        <input type="range" class="seek-bar" id="seekBar" min="0" max="100" value="0" step="0.1" />
+        <span class="time-label" id="timeLabel">00:00 / 00:00</span>
+      </div>
+    </div>
+
+    <div class="room-sidebar">
+      <div class="card">
+        <h4>افراد حاضر در اتاق</h4>
+        <div class="peer-list" id="peerList"></div>
+        <div class="invite-row" style="margin-top:12px;">
+          <input type="text" id="inviteLink" readonly />
+        </div>
+      </div>
+
+      <div class="card chat-card">
+        <h4>چت اتاق</h4>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="پیامت رو بنویس..." maxlength="500" />
+          <button class="btn btn-primary btn-sm" id="chatSendBtn">ارسال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Set/replace video source modal -->
+  <div class="modal-overlay hidden" id="sourceModal">
+    <div class="modal">
+      <button class="modal-close" data-close="sourceModal">✕</button>
+      <h3>لینک ویدیو</h3>
+      <div class="field">
+        <label>لینک YouTube یا فایل mp4 (فقط منابعی که اجازه پخششون رو داری)</label>
+        <input type="text" id="sourceInput" placeholder="https://..." />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" data-close="sourceModal">انصراف</button>
+        <button class="btn btn-primary btn-sm" id="confirmSource">تنظیم</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="room.js"></script>
+</body>
+</html>
